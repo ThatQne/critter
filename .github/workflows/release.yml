@@ -1,0 +1,15 @@
+name: Release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: echo "9593a78671a5a1e3a097aa53622e342aa4e4da4b9ea1e9ed2571c1e7c7625c0e  critter.exe" | sha256sum -c
+      - run: gh release create "$GITHUB_REF_NAME" critter.exe --verify-tag --title "Critter ${GITHUB_REF_NAME#v}" --notes "Download critter.exe, put it in a folder of its own, and open it."
+        env:
+          GH_TOKEN: ${{ github.token }}
